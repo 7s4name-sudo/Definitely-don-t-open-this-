@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Will You Be My Valentine?</title>
+
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+  /* PURPLE POLKA DOT BACKGROUND */
+  body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background-color:#6b4eff;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.35) 2px, transparent 2.5px);
+    background-size:40px 40px;
+    overflow:hidden;
+  }
+
+  .card{
+    background:#fff;
+    width:min(760px, 92vw);
+    padding:34px 22px 30px;
+    border-radius:28px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.22);
+    text-align:center;
+  }
+
+  h1{
+    font-size:clamp(28px, 4vw, 46px);
+    margin:0;
+    font-weight:900;
+    letter-spacing:-0.02em;
+  }
+
+  .subtitle{
+    margin-top:10px;
+    color:#555;
+  }
+
+  /* IMAGE AREA (replaces the blank box) */
+  .image-box{
+    margin:22px auto 10px;
+    width:min(320px, 70vw);
+    background:#f7f7f7;
+    border-radius:18px;
+    padding:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .image-box img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+  }
+
+  .buttons{
+    position:relative;
+    height:110px;
+    margin-top:10px;
+  }
+
+  button{
+    border:none;
+    border-radius:999px;
+    padding:14px 24px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    position:absolute;
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+    transition:transform 0.15s ease;
+    user-select:none;
+  }
+
+  #yesBtn{
+    background:#ff4d6d;
+    color:#fff;
+    left:50%;
+    top:18px;
+    transform:translateX(-50%);
+    z-index:2;
+  }
+
+  #noBtn{
+    background:#2f2f2f;
+    color:#fff;
+    left:10%;
+    top:24px;
+    z-index:1;
+  }
+
+  .hidden{ display:none; }
+
+  .yes-screen p{
+    margin:10px 0 0;
+    font-size:18px;
+    color:#444;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="askCard">
+  <h1>Will you be my Valentine? 💘</h1>
+  <div class="subtitle">Be honest… but choose wisely 😅</div>
+
+  <!-- YOUR IMAGE GOES HERE -->
+  <div class="image-box">
+    <img src="valentine.png" alt="Valentine image">
+  </div>
+
+  <div class="buttons" id="btnArea">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😳</button>
+  </div>
+</div>
+
+<div class="card hidden yes-screen" id="yesCard">
+  <h1>YAYYYY 🥰</h1>
+  <p>Okay… so when’s our first date? 😌</p>
+  <button id="replayBtn" style="position:static; margin-top:18px; background:#111; color:#fff;">
+    Replay 🔁
+  </button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const askCard = document.getElementById("askCard");
+  const yesCard = document.getElementById("yesCard");
+  const btnArea = document.getElementById("btnArea");
+  const replayBtn = document.getElementById("replayBtn");
+
+  let yesScale = 1;
+
+  function randomPosition(){
+    const area = btnArea.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    const maxX = Math.max(0, area.width - btn.width);
+    const maxY = Math.max(0, area.height - btn.height);
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
+
+  function growYes(){
+    yesScale += 0.10;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+  }
+
+  noBtn.addEventListener("mouseenter", () => { randomPosition(); growYes(); });
+  noBtn.addEventListener("click",      () => { randomPosition(); growYes(); });
+
+  yesBtn.addEventListener("click", () => {
+    askCard.classList.add("hidden");
+    yesCard.classList.remove("hidden");
+  });
+
+  replayBtn.addEventListener("click", () => location.reload());
+</script>
+
+</body>
+</html>
